@@ -1,4 +1,3 @@
-As AI agents reshape the web, Google opens Gemini and Search to more apps
 Microsoft recorded $10 billion in revenue from OpenAI
 DoorDash to acquire Instacart for $17B
 Binance pauses withdrawals as hackers suspected of stealing billions in crypto
@@ -48,3 +47,4 @@ Want to buy your kid an AI toy this Christmas? Not in New York
 OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’
 Jensen Huang broke Nvidia’s code of conduct, and his employees may not forget it
 Trump-backed crypto token takes another dive
+India’s Astrobase raises $75M to build SpaceX-style reusable rockets
