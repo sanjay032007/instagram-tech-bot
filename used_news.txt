@@ -1,4 +1,3 @@
-Applebee’s exposed customers’ personal data after leaving database password in app
 Judge allows NAACP lawsuit over xAI data center pollution to move forward
 From restaurant guides to payments, here’s how TikTok is building a super app
 Apple CEO says the company doesn’t ‘want to ship AI for AI’s sake’
@@ -48,3 +47,4 @@ Once worth over $1B, bankrupt Character.AI is poised to sell user data for $10M 
 Warren tears into Nvidia’s Huang over China chip sales and Trump ties
 Jensen Huang lied to Congress and should be prosecuted, Warren says
 In new SEC filing, Nvidia faults its own bosses as Huang probe continues
+TSMC adds $100B to Arizona factory because everyone is thirsty for chips
