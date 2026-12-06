@@ -1,4 +1,3 @@
-From restaurant guides to payments, here’s how TikTok is building a super app
 Apple CEO says the company doesn’t ‘want to ship AI for AI’s sake’
 Anthropic warns that it’s very close to RSI capability, aka self-building AI
 Apple Watch’s AI features for rewinding and recapping conversations begin beta testing
@@ -48,3 +47,4 @@ Jensen Huang lied to Congress and should be prosecuted, Warren says
 In new SEC filing, Nvidia faults its own bosses as Huang probe continues
 TSMC adds $100B to Arizona factory because everyone is thirsty for chips
 YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts
+Jensen Huang does not recall
