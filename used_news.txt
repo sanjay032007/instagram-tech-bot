@@ -1,4 +1,3 @@
-OpenAI president Greg Brockman says company could be IPO ready in 2027
 The unfolding Jensen Huang scandal: a timeline
 ChatGPT’s new Wallet lets AI agents shop and check out for you
 US government grounds all flights across the United States ‘due to extraordinary circumstances’
@@ -48,3 +47,4 @@ Anthropic co-founder Tom Brown is giving kids a piece of the AI boom
 Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers
 In 2027, Apple could launch smart glasses and so many iPhones
 Tesla gets green light to sell its assisted-driving software across the EU
+Allstate finally admits massive tech outage was caused by AI-driven cyberattacks
