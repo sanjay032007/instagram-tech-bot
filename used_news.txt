@@ -1,4 +1,3 @@
-Jensen Huang’s departure blasts big hole in AI startup funding, VCs and founders say
 Elon Musk, other tech execs sign petition calling on Nvidia to reinstate Jensen Huang
 Tesla opens Cybercab pre-orders ‘for personal use,’ with geo restrictions and a $299 monthly fee
 Where was Nvidia’s security team?
@@ -48,3 +47,4 @@ Allstate finally admits massive tech outage was caused by AI-driven cyberattacks
 Google will let schools switch off AI in Search after $1B FTC settlement
 Apple’s Vision Pro “feels like a dead product” to its own retail staff
 Lovable now lets you vibe-code native iOS and Android apps
+Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China
