@@ -1,4 +1,3 @@
-Tesla opens Cybercab pre-orders ‘for personal use,’ with geo restrictions and a $299 monthly fee
 Where was Nvidia’s security team?
 California state AG sues OpenAI over rogue agent incidents
 Tesla goes all-in on the Cybercab with upcoming €3B Berlin gigafactory expansion
@@ -48,3 +47,4 @@ Apple’s Vision Pro “feels like a dead product” to its own retail staff
 Lovable now lets you vibe-code native iOS and Android apps
 Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China
 Cybersecurity leaders are not alright
+OpenAI adds live video chat to ChatGPT
