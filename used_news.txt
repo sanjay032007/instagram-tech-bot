@@ -1,4 +1,3 @@
-Where was Nvidia’s security team?
 California state AG sues OpenAI over rogue agent incidents
 Tesla goes all-in on the Cybercab with upcoming €3B Berlin gigafactory expansion
 SEC reportedly investigating Nvidia amid Huang exit
@@ -48,3 +47,4 @@ Lovable now lets you vibe-code native iOS and Android apps
 Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China
 Cybersecurity leaders are not alright
 OpenAI adds live video chat to ChatGPT
+FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’
