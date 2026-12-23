@@ -1,4 +1,3 @@
-SEC reportedly investigating Nvidia amid Huang exit
 Waymo suspends freeway rides nationwide after California DMV order
 Palmer Luckey thinks China is ‘thrilled to have Jensen out,’ so he wants the ousted Nvidia CEO reinstated
 Anthropic prices IPO at $83 a share, above projected range
@@ -48,3 +47,4 @@ OpenAI adds live video chat to ChatGPT
 FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’
 Timothée Chalamet closes SNL with a plea for AI guardrails
 Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it
+Tesla delivers its first Cybercab to a private customer
