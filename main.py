@@ -72,6 +72,7 @@ def run_with_failover(task_name, models, execution_func):
         raise ValueError("No API keys found for Gemini.")
         
     last_exception = None
+    has_transient_error = False
     for api_key in API_KEYS:
         client = genai.Client(api_key=api_key, http_options={'api_version': 'v1beta'})
         for model in models:
@@ -87,17 +88,17 @@ def run_with_failover(task_name, models, execution_func):
                     print(f"[GEMINI] Model {model} is unavailable/deprecated. Skipping...")
                 else:
                     print(f"[GEMINI] Error on {model} ({e}). Failing over to next model...")
+                    has_transient_error = True
                 last_exception = e
                 continue
         print(f"[GEMINI] All models exhausted on current API key. Switching to next key (if any)...")
             
     print(f"[GEMINI] All configured models and API keys exhausted for task '{task_name}'.")
-    err_str = str(last_exception).lower()
-    if '429' in err_str or 'quota' in err_str or 'resource_exhausted' in err_str:
+    if not has_transient_error:
         print("CRITICAL: Daily Quota completely exhausted across all models AND keys. Aborting to prevent wasted retries.")
         sys.exit(1)
         
-    print("Triggering backoff retry for non-quota error...")
+    print("Triggering backoff retry for transient non-quota error...")
     raise last_exception
 
 def generate_post_content(news_text):
@@ -216,7 +217,9 @@ def get_valid_unsplash_image(search_queries, session_used_ids, topic_query=""):
                     
                     img_url = res['urls']['regular']
                     temp_path = f"temp_{img_id}.jpg"
-                    urllib.request.urlretrieve(img_url, temp_path)
+                    img_req = urllib.request.Request(img_url, headers=headers)
+                    with urllib.request.urlopen(img_req, timeout=20) as img_resp, open(temp_path, 'wb') as f:
+                        f.write(img_resp.read())
                     print(f"    ✓ Selected: {img_url} (query: '{q_clean}')")
                     return temp_path, img_id
         except Exception as e:
@@ -826,7 +829,10 @@ def upload_via_github_fallback(slide_paths):
             
         subprocess.run(["git", "add"] + dest_files, check=False)
         subprocess.run(["git", "commit", "-m", "Auto-publish slide assets [skip ci]"], check=False)
-        subprocess.run(["git", "push"], check=True)
+        push_res = subprocess.run(["git", "push"], check=False)
+        if push_res.returncode != 0:
+            time.sleep(5)
+            subprocess.run(["git", "push"], check=True)
         
         urls = []
         ts = int(time.time())
@@ -847,7 +853,7 @@ def post_to_instagram(image_urls, caption):
         req_url = f"https://graph.facebook.com/v20.0/{IG_ACCOUNT_ID}/media"
         data = urllib.parse.urlencode({'image_url': url, 'is_carousel_item': 'true', 'access_token': IG_ACCESS_TOKEN}).encode('utf-8')
         try:
-            with urllib.request.urlopen(urllib.request.Request(req_url, data=data)) as res:
+            with urllib.request.urlopen(urllib.request.Request(req_url, data=data), timeout=25) as res:
                 item_id = json.loads(res.read().decode())['id']
                 item_ids.append(item_id)
                 print(f"  ✓ Carousel item {idx+1}/{len(image_urls)} created: {item_id}")
@@ -874,7 +880,7 @@ def post_to_instagram(image_urls, caption):
     req_url = f"https://graph.facebook.com/v20.0/{IG_ACCOUNT_ID}/media"
     data = urllib.parse.urlencode({'media_type': 'CAROUSEL', 'children': ','.join(item_ids), 'caption': caption, 'access_token': IG_ACCESS_TOKEN}).encode('utf-8')
     try:
-        with urllib.request.urlopen(urllib.request.Request(req_url, data=data)) as res:
+        with urllib.request.urlopen(urllib.request.Request(req_url, data=data), timeout=25) as res:
             carousel_id = json.loads(res.read().decode())['id']
             print(f"  ✓ Carousel container created: {carousel_id}")
     except urllib.error.HTTPError as e:
@@ -889,7 +895,7 @@ def post_to_instagram(image_urls, caption):
     max_status_checks = 25
     for _ in range(max_status_checks):
         try:
-            with urllib.request.urlopen(urllib.request.Request(status_url)) as res:
+            with urllib.request.urlopen(urllib.request.Request(status_url), timeout=25) as res:
                 status = json.loads(res.read().decode()).get('status_code')
                 print(f"  Container status: {status}")
                 if status == 'FINISHED':
@@ -904,7 +910,7 @@ def post_to_instagram(image_urls, caption):
     pub_url = f"https://graph.facebook.com/v20.0/{IG_ACCOUNT_ID}/media_publish"
     data = urllib.parse.urlencode({'creation_id': carousel_id, 'access_token': IG_ACCESS_TOKEN}).encode('utf-8')
     try:
-        with urllib.request.urlopen(urllib.request.Request(pub_url, data=data)) as res:
+        with urllib.request.urlopen(urllib.request.Request(pub_url, data=data), timeout=25) as res:
             res_data = json.loads(res.read().decode())
             print(f"SUCCESS! Published post ID: {res_data.get('id')}")
             return True
@@ -952,16 +958,15 @@ if __name__ == "__main__":
             
         final_slides = create_slides(content, slide_image_paths)
         
-        urls = []
-        for slide in final_slides:
-            url = upload_image(slide)
-            if url: urls.append(url)
-            
-        if len(urls) != len(final_slides):
-            print(f"Warning: Only {len(urls)}/{len(final_slides)} uploaded to freeimage.host. Using GitHub raw hosting fallback...")
-            fallback_urls = upload_via_github_fallback(final_slides)
-            if fallback_urls and len(fallback_urls) == len(final_slides):
-                urls = fallback_urls
+        # Use GitHub raw hosting directly (freeimage.host returns HTTP 400 / code 103)
+        urls = upload_via_github_fallback(final_slides)
+        if not urls or len(urls) != len(final_slides):
+            print("Warning: GitHub raw hosting failed. Attempting freeimage.host fallback...")
+            urls = []
+            for slide in final_slides:
+                url = upload_image(slide)
+                if url:
+                    urls.append(url)
             
         if len(urls) == len(final_slides):
             success = post_to_instagram(urls, content['caption'])

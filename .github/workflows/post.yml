@@ -12,6 +12,7 @@ on:
 jobs:
   build-and-post:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
       issues: write
@@ -42,7 +43,7 @@ jobs:
         UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
         IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
-      run: python main.py
+      run: python -u main.py
 
     - name: Commit history tracking files
       continue-on-error: true
