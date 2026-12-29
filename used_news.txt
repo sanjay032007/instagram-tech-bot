@@ -1,4 +1,3 @@
-AI claimed a solution to the 167-year-old Riemann hypothesis — and a human did, too
 A transcription firm used by police, prosecutors, and tech giants exposed customer data online
 Signal restricts mobile screenshots as it confronts ‘existential threat’ of AI surveillance
 Experts warn: Nearly everyone in AI is susceptible to a honey-trap scheme right now
@@ -48,3 +47,4 @@ Study finds AI chatbots abandon safe medical advice when users push back
 North Korean crypto hacks are reportedly powered by AI and social engineering
 Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’
 Megaspeed now faces criminal charges in Singapore
+AI’s gift to workers in 2027 could be more security holes to patch
