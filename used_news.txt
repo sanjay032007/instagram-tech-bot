@@ -1,4 +1,3 @@
-Nvidia employees greet Jensen Huang like a hero as he returns to company’s HQ
 In all-hands meeting, Jensen Huang thanks White House and says he’s in therapy
 Yale’s Sonnenfeld: Nvidia is a ‘detriment’ to US industrial might — not a champion
 FCC approves SpaceX plan to put AI data centers in space
@@ -48,3 +47,4 @@ XPeng CEO says humanoid robots could become more profitable than its cars
 Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture
 Nvidia’s biggest startup bets since 2023, from AI labs to robots
 Is Kalshi stacked against the little guy?
+AI is coming up with math that even experts find strange
