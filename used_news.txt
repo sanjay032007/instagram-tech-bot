@@ -1,4 +1,3 @@
-FCC approves SpaceX plan to put AI data centers in space
 Character.AI’s plan to auction off users’ private chats challenged by state AGs
 Nvidia hits pause on chip shipments to Southeast Asia
 S&P considers Nvidia credit downgrade over governance and ‘key man’ risks
@@ -48,3 +47,4 @@ Is Kalshi stacked against the little guy?
 AI is coming up with math that even experts find strange
 Nearly 190 new unicorns were minted in 2026 — here they are
 The AI graveyard: a running list of projects and startups that didn’t make it
+The worst hacks, breaches, and cyberattacks of 2026
